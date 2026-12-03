@@ -1,0 +1,134 @@
+# API Contract — Cava & Tabla (Vinoteca & Quesería / Fiambres Artesanales)
+
+Contrato REST base para alinear `backend/` (Etapa 2) y `frontend/` (Etapa 3). Si realizás ajustes menores en los nombres de campos, mantené este documento sincronizado.
+
+## Base URL (Desarrollo Local)
+`http://localhost:4000/api`
+
+---
+
+## 1. Salud del Servidor
+
+### `GET /api/health`
+* **Respuesta `200 OK`:**
+```json
+{
+  "status": "ok",
+  "service": "cava_y_tabla",
+  "token": "LIBRE2026-MONTOYA-CT"
+}
+```
+
+---
+
+## 2. Autenticación (`/api/auth`)
+
+### `POST /api/auth/register`
+* **Body:**
+```json
+{
+  "name": "Usuario Prueba",
+  "email": "usuario@cava-y-tabla.test",
+  "password": "Password123!"
+}
+```
+* **Reglas:** hashear password con `bcryptjs`, ignorar cualquier campo `role` enviado en el body (siempre crea como `user`), nunca devolver `password`.
+* **Respuestas:** `201 Created`, `400 Bad Request` (validación), `409 Conflict` (email existente).
+
+### `POST /api/auth/login`
+* **Body:**
+```json
+{
+  "email": "usuario@cava-y-tabla.test",
+  "password": "Password123!"
+}
+```
+* **Respuesta `200 OK`:**
+```json
+{
+  "token": "<JWT>",
+  "user": {
+    "id": "66f1...",
+    "name": "Usuario Prueba",
+    "email": "usuario@cava-y-tabla.test",
+    "role": "user"
+  }
+}
+```
+* **Error:** `401 Unauthorized` si las credenciales son inválidas.
+
+---
+
+## 3. Productos (`/api/products`)
+
+### `GET /api/products` (Público)
+* **Query Params obligatorios (combinables):**
+* `category`: filtra por categoría exacta (`vinos-cava`, `quesos-artesanales`, `fiambres-tablas`).
+* `rubro`: filtra por `vinoteca` o `queseria`.
+* `q`: búsqueda case-insensitive por coincidencia parcial en `name`, `origen` o `maridajeSugerido`.
+* **Ejemplo:** `GET /api/products?rubro=vinoteca&q=quebrada`
+* **Respuesta `200 OK`:**
+```json
+{
+  "items": [
+    {
+      "name": "Malbec de Altura Quebrada 750ml",
+      "price": 18500,
+      "category": "vinos-cava",
+      "rubro": "vinoteca",
+      "description": "Vino tinto de altura con notas a frutos rojos maduros y leve paso por roble francés.",
+      "image": "https://placehold.co/600x400?text=Malbec+Quebrada",
+      "origen": "Quebrada de Humahuaca, Jujuy",
+      "graduacionOMaduracion": "14.2% vol.",
+      "maridajeSugerido": "Queso de cabra estacionado y jamón crudo",
+      "stock": 14
+    }
+  ]
+}
+```
+
+### `GET /api/products/:id` (Público)
+* **Respuestas:**
+  * `200 OK` con `{ "item": { ... } }`
+  * `400 Bad Request` si `:id` no es un `ObjectId` válido
+  * `404 Not Found` si el producto no existe
+
+### `POST /api/products` (Protegido: `Bearer <token>` + rol `admin`)
+* **Headers:** `Authorization: Bearer <JWT_ADMIN>`
+* **Body ejemplo:**
+```json
+{
+  "name": "Malbec de Altura Quebrada 750ml",
+  "price": 18500,
+  "category": "vinos-cava",
+  "rubro": "vinoteca",
+  "description": "Vino tinto de altura con notas a frutos rojos maduros y leve paso por roble francés.",
+  "image": "https://placehold.co/600x400?text=Malbec+Quebrada",
+  "origen": "Quebrada de Humahuaca, Jujuy",
+  "graduacionOMaduracion": "14.2% vol.",
+  "maridajeSugerido": "Queso de cabra estacionado y jamón crudo",
+  "stock": 14
+}
+```
+* **Respuestas:** `201 Created`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`.
+
+### `PUT /api/products/:id` o `PATCH /api/products/:id` (Protegido: `admin`)
+* **Respuestas:** `200 OK`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`.
+
+### `DELETE /api/products/:id` (Protegido: `admin`)
+* **Respuestas:** `200 OK`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`.
+
+---
+
+## 4. Formato Estándar de Errores
+
+Todas las respuestas de error (`400`, `401`, `403`, `404`, `409`, `500`) deben respetar un formato uniforme:
+
+```json
+{
+  "error": {
+    "code": "BAD_REQUEST",
+    "message": "Descripción clara del error para el cliente"
+  }
+}
+```
