@@ -1,0 +1,18 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Botella y copa de vino tinto</title>
+  <ellipse cx="100" cy="182" rx="70" ry="8" fill="#000" opacity="0.12" />
+  <!-- Botella -->
+  <rect x="62" y="22" width="20" height="40" rx="4" fill="#3b0d0d" />
+  <rect x="60" y="18" width="24" height="10" rx="3" fill="#d4a64a" />
+  <path d="M 62 60 Q 46 72 46 92 L 46 172 Q 46 180 54 180 L 90 180 Q 98 180 98 172 L 98 92 Q 98 72 82 60 Z" fill="#5c1414" />
+  <rect x="50" y="108" width="44" height="46" rx="4" fill="#f5f0e6" />
+  <text x="72" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#7f1d1d">C&amp;T</text>
+  <text x="72" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#2b1d14">MALBEC</text>
+  <path d="M 56 70 Q 52 90 52 110" stroke="#fff" stroke-width="3" opacity="0.25" fill="none" stroke-linecap="round" />
+  <!-- Copa -->
+  <path d="M 116 92 L 160 92 Q 164 132 138 140 Q 112 132 116 92 Z" fill="#fff" opacity="0.55" stroke="#2b1d14" stroke-width="2" />
+  <path d="M 117 108 L 159 108 Q 158 132 138 138 Q 118 132 117 108 Z" fill="#7f1d1d" />
+  <line x1="138" y1="140" x2="138" y2="172" stroke="#2b1d14" stroke-width="3" />
+  <ellipse cx="138" cy="176" rx="16" ry="4" fill="#2b1d14" />
+</svg>
