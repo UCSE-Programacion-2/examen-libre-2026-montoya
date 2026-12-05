@@ -9,10 +9,14 @@
 ---
 
 ## Etapa 0 — Setup e Identidad (Issues #1–#2)
-* **PRs cerrados:** `#...`
-* **Resumen técnico y decisiones iniciales:** Creé la rama chore/initial-setup, activé los git hooks (validan Conventional Commits y bloquean el push a main) e instalé las dependencias de backend y frontend. npm run lint pasó sin errores; format:check marcaba los README de backend y frontend, que corregí con npm run format. Configuré el email noreply de GitHub para no exponer mi correo en un repo público, y completé mi usuario y el enfoque de diseño en el README.
-
-* **Uso y validación de IA:** Usé Claude como guía paso a paso: me explicó cada comando y por qué hacerlo, y me ayudó a redactar el enfoque de diseño a partir de la estética que yo elegí. Ejecuté yo misma todos los comandos y verifiqué los resultados con npm run lint, npm run format:check, git status y git log.
+* **PRs cerrados:** `#23`
+* **Resumen técnico y decisiones iniciales:**
+  * **Issue #1 (setup):** Creé la rama `chore/initial-setup`, activé los git hooks (validan Conventional Commits y bloquean el push a `main`) e instalé las dependencias de backend y frontend. `npm run lint` pasó sin errores; `format:check` marcaba los README de backend y frontend, que corregí con `npm run format`. Configuré el email `noreply` de GitHub para no exponer mi correo en un repo público, y completé mi usuario y el enfoque de diseño en el README.
+  * **Issue #2 (catálogo e identidad):** Creé `docs/catalogo-base.md` con la propuesta híbrida, una paleta de colores (crema, borgoña, dorado tostado, verde oliva y marrón café) con contrastes WCAG 2.2 AA verificados, las tipografías (Playfair Display para títulos y Lato para textos), 12 productos con todos los atributos del dominio (`rubro`, `origen`, `graduacionOMaduracion`, `maridajeSugerido`, `stock`) repartidos en las 3 categorías, y un ejemplo de cálculo del Combo Maridaje Perfecto. Agregué un logo SVG propio en `frontend/assets/logo.svg`, inspirado en la estética de vinotecas gourmet pero sin copiar ningún logo existente.
+  * **Decisión:** los fiambres y las tablas pertenecen al rubro `queseria`, porque la consigna define solo dos rubros; la categoría sirve para filtrar y el rubro para la regla del Combo. El dorado claro `#d4a64a` se usa solo como detalle decorativo, porque sobre crema no alcanza el contraste mínimo de 4.5:1.
+* **Uso y validación de IA:**
+  * **Issue #1:** Usé Claude como guía paso a paso: me explicó cada comando y por qué hacerlo, y me ayudó a redactar el enfoque de diseño a partir de la estética que yo elegí. Ejecuté yo misma todos los comandos y verifiqué los resultados con `npm run lint`, `npm run format:check`, `git status` y `git log`.
+  * **Issue #2:** Tomando como referencia la estética que elegí, Claude me propuso la paleta (calculando los contrastes con la fórmula WCAG), los datos de los 12 productos y el código del logo SVG. Pedí ajustes al diseño del logo (por ejemplo, que el arco dorado quedara simétrico), revisé que las categorías y los rubros respeten la consigna y entendí cada dato y cada etiqueta del SVG antes de commitear.
 
 ---
 
