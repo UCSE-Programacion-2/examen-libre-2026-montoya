@@ -43,3 +43,39 @@ Inspirada en los colores del vino tinto, el queso estacionado, la madera de las 
 
 Isotipo propio: las iniciales **"C&T"** en tipografía serif dentro de un círculo con borde dorado claro, sobre fondo crema. Archivo liviano en `frontend/assets/logo.svg`.
 
+## Catálogo (12 productos)
+
+### Resumen por categoría y rubro
+
+| Categoría | Slug | Rubro | Cantidad |
+| :--- | :--- | :--- | :---: |
+| Vinos de Cava & Altura | `vinos-cava` | `vinoteca` | 4 |
+| Quesos Artesanales | `quesos-artesanales` | `queseria` | 4 |
+| Fiambres & Tablas | `fiambres-tablas` | `queseria` | 4 |
+
+### Productos
+
+| # | Nombre | Categoría | Rubro | Origen | Graduación / Maduración | Maridaje sugerido | Precio (ARS) | Stock |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| 1 | Malbec de Altura Quebrada 750ml | vinos-cava | vinoteca | Quebrada de Humahuaca, Jujuy | 14.2% vol. | Quesos duros y jamón crudo | 18500 | 24 |
+| 2 | Torrontés Jujeño Cosecha Tardía | vinos-cava | vinoteca | Quebrada de Humahuaca, Jujuy | 11.5% vol. | Queso azul y postres con frutos secos | 14200 | 18 |
+| 3 | Cabernet Franc Reserva | vinos-cava | vinoteca | Valle de Cafayate, Salta | 14.5% vol. | Pategrás reserva y salame picado grueso | 21900 | 15 |
+| 4 | Espumante Extra Brut | vinos-cava | vinoteca | Valle de Uco, Mendoza | 12.5% vol. | Queso brie y tablas para compartir | 16800 | 20 |
+| 5 | Queso de Cabra Estacionado 250g | quesos-artesanales | queseria | Quebrada de Humahuaca, Jujuy | 4 meses estacionado | Torrontés y vinos blancos frescos | 9600 | 30 |
+| 6 | Provoleta Ahumada Artesanal | quesos-artesanales | queseria | Suipacha, Buenos Aires | Ahumado natural, 60 días | Malbec joven, ideal a la parrilla | 7400 | 25 |
+| 7 | Queso Brie de Granja 200g | quesos-artesanales | queseria | Tandil, Buenos Aires | Madurado 45 días | Espumante extra brut | 8900 | 16 |
+| 8 | Pategrás Reserva 300g | quesos-artesanales | queseria | Villa María, Córdoba | 6 meses estacionado | Cabernet franc y Malbec de altura | 10500 | 22 |
+| 9 | Jamón Crudo Reserva 200g | fiambres-tablas | queseria | Colonia Caroya, Córdoba | Curado 12 meses | Malbec de altura y espumante | 11800 | 20 |
+| 10 | Salame Picado Grueso 250g | fiambres-tablas | queseria | Tandil, Buenos Aires | Curado 90 días | Cabernet franc y vinos tintos intensos | 8200 | 28 |
+| 11 | Tabla Degustación para 2 Personas | fiambres-tablas | queseria | Elaboración propia, San Salvador de Jujuy | Selección de quesos y fiambres curados (60 a 180 días) | Malbec de altura o espumante | 24500 | 10 |
+| 12 | Tabla Criolla de Altura para 4 | fiambres-tablas | queseria | Elaboración propia con productos de la Quebrada, Jujuy | Quesos de cabra estacionados y fiambres curados (90 días) | Malbec y Cabernet franc de altura | 42000 | 8 |
+
+### Ejemplo de Combo Maridaje Perfecto
+
+Si el carrito tiene **Malbec de Altura Quebrada** ($18.500, vinoteca) + **Pategrás Reserva** ($10.500, queseria):
+
+- Subtotal: $29.000
+- Descuento Combo Maridaje Perfecto (-10%): -$2.900
+- **Total final: $26.100**
+
+Si el carrito tiene solo productos de un rubro (por ejemplo, dos vinos), el descuento es $0.
