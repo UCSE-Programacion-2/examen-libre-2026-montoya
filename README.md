@@ -1,9 +1,15 @@
 # Cava & Tabla — Vinoteca & Quesería / Fiambres Artesanales
 **Examen Final Libre — Programación II (UCSE, 2026)**
 
-* **Estudiante:** Maite Montoya *(completar usuario GitHub en Etapa 0)*
+* **Estudiante:** Maite Montoya — GitHub: [@maitemontoya](https://github.com/maitemontoya)
 * **Token de Autoría:** `LIBRE2026-MONTOYA-CT`
 * **Repositorio Oficial:** `https://github.com/UCSE-Programacion-2/examen-libre-2026-montoya`
+
+---
+
+## 🎨 Enfoque de Diseño
+
+Quiero que Cava & Tabla se sienta como entrar a una cava gourmet de Jujuy: cálida, artesanal y elegante. Uso fondo crema, borgoña como color principal y detalles en dorado y verde oliva, con títulos en tipografía serif y textos en una sans-serif fácil de leer. El sitio está pensado primero para celular (Mobile First), con buen contraste (WCAG 2.2 AA), navegación por teclado y un badge en cada producto que indica si es de la vinoteca o de la quesería, para que el Combo Maridaje Perfecto sea fácil de descubrir.
 
 ---
 
