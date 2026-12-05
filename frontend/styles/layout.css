@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Cava & Tabla — Layout compartido: header, navegación y footer
+   Mobile First con Flexbox.
+   ========================================================================== */
+
+/* ---------- Enlace "Saltar al contenido" (accesibilidad) ---------- */
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--color-crema);
+  background-color: var(--color-vino-profundo);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--gradient-vino);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-sm);
+}
+
+/* Logo + nombre */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-crema);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--color-dorado-brillo);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+}
+
+.brand-name {
+  font-family: var(--font-titulos);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* ---------- Navegación ---------- */
+.main-nav {
+  width: 100%; /* En celular ocupa toda la fila, debajo del logo */
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px; /* Área táctil cómoda */
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm); /* Más chica en celular para que entren los 4 enlaces */
+  font-weight: 700;
+  color: var(--color-crema);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-rapida),
+    color var(--transition-rapida);
+}
+
+.nav-link:hover {
+  color: var(--color-vino-profundo);
+  background-color: var(--color-dorado-brillo);
+}
+
+/* Página actual: se marca con aria-current="page" en el HTML */
+.nav-link[aria-current='page'] {
+  color: var(--color-vino-profundo);
+  background-color: var(--color-crema);
+}
+
+/* Contador del carrito */
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: var(--space-xs);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  color: var(--color-vino-profundo);
+  background-color: var(--color-dorado-brillo);
+}
+
+.site-header :focus-visible {
+  outline-color: var(--color-dorado-brillo);
+}
+
+/* ---------- Estructura de la página ---------- */
+
+/* El body es una columna: header arriba, main en el medio y footer siempre abajo */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1; /* El main ocupa todo el espacio libre y empuja el footer al fondo */
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  color: var(--color-crema);
+  background-color: var(--color-vino-profundo);
+  border-top: 4px solid var(--color-dorado-claro);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block: var(--space-xxl);
+}
+
+.footer-col h2 {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
+  color: var(--color-dorado-brillo);
+}
+
+.footer-col p,
+.footer-col address {
+  margin-bottom: var(--space-xs);
+  font-style: normal;
+}
+
+.footer-list {
+  padding: 0;
+  list-style: none;
+}
+
+.footer-list a {
+  color: var(--color-crema);
+}
+
+.footer-list a:hover {
+  color: var(--color-dorado-brillo);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-dorado-brillo);
+}
+
+.footer-bottom {
+  padding-block: var(--space-md);
+  border-top: 1px solid rgb(212, 166, 74, 0.3);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin-bottom: 0;
+}
+
+/* ---------- Tablet en adelante ---------- */
+@media (min-width: 768px) {
+  .nav-link {
+    padding-inline: var(--space-md);
+    font-size: var(--font-size-base);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .footer-col {
+    flex: 1;
+  }
+}
+
+/* ---------- Escritorio: logo a la izquierda y menú a la derecha ---------- */
+@media (min-width: 1024px) {
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .main-nav {
+    width: auto;
+  }
+
+  .nav-list {
+    justify-content: flex-end;
+  }
+}
