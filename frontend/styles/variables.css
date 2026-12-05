@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Cava & Tabla — Design tokens (variables CSS)
+   Todos los colores, degradados y medidas del sitio se definen acá.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colores base (ver docs/catalogo-base.md) ---------- */
+  --color-crema: #f5f0e6; /* Fondo general */
+  --color-marfil: #fffdf8; /* Fondo de tarjetas y formularios */
+  --color-pergamino: #ede3cf; /* Fondo de secciones alternadas */
+  --color-borgona: #7f1d1d; /* Color principal: títulos, botones, badge vinoteca */
+  --color-borgona-oscuro: #5c1414; /* Hover y estados activos */
+  --color-vino-profundo: #3b0d0d; /* Fondos oscuros (hero, footer) */
+  --color-dorado: #92400e; /* Acento: precios y enlaces */
+  --color-dorado-claro: #d4a64a; /* Decorativo: bordes, líneas y adornos */
+  --color-dorado-brillo: #e9c46a; /* Texto dorado sobre fondos oscuros */
+  --color-oliva: #4d5b23; /* Badge quesería, éxito, banner del Combo */
+  --color-oliva-oscuro: #3a4419; /* Hover de elementos oliva */
+  --color-cafe: #2b1d14; /* Texto general */
+  --color-borde: #e4dccb; /* Bordes suaves de tarjetas e inputs */
+  --color-error: #9b1c1c; /* Mensajes de error */
+
+  /* ---------- Degradados ---------- */
+  --gradient-vino: linear-gradient(135deg, #7f1d1d 0%, #3b0d0d 100%);
+  --gradient-oliva: linear-gradient(135deg, #4d5b23 0%, #2f3814 100%);
+  --gradient-dorado: linear-gradient(90deg, transparent, #d4a64a, transparent);
+  --gradient-tarjeta: linear-gradient(180deg, #fffdf8 0%, #f8f1e3 100%);
+
+  /* Textura sutil de "papel" para el fondo general */
+  --textura-papel:
+    radial-gradient(circle at 20% 20%, rgb(212, 166, 74, 0.08) 0, transparent 40%),
+    radial-gradient(circle at 80% 0%, rgb(127, 29, 29, 0.06) 0, transparent 35%),
+    radial-gradient(circle at 50% 100%, rgb(77, 91, 35, 0.06) 0, transparent 45%);
+
+  /* ---------- Tipografía ---------- */
+  --font-titulos: 'Playfair Display', georgia, serif;
+  --font-texto: lato, 'Segoe UI', arial, sans-serif;
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-lg: 1.25rem; /* 20px */
+  --font-size-xl: 1.75rem; /* 28px */
+  --font-size-xxl: 2.25rem; /* 36px */
+  --font-size-display: clamp(3rem, 12vw, 7rem); /* Títulos gigantes del hero */
+  --line-height-base: 1.6;
+  --letter-spacing-ancho: 0.15em;
+
+  /* ---------- Espaciados (escala de 4px) ---------- */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem; /* 8px */
+  --space-md: 1rem; /* 16px */
+  --space-lg: 1.5rem; /* 24px */
+  --space-xl: 2rem; /* 32px */
+  --space-xxl: 3rem; /* 48px */
+
+  /* ---------- Bordes redondeados ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras y transiciones ---------- */
+  --shadow-card: 0 4px 14px rgb(43, 29, 20, 0.08);
+  --shadow-card-hover: 0 10px 24px rgb(43, 29, 20, 0.16);
+  --shadow-boton: 0 4px 10px rgb(127, 29, 29, 0.25);
+  --transition-rapida: 200ms ease-in-out;
+  --shadow-flotante: 0 18px 30px rgb(0, 0, 0, 0.35);
+
+  /* ---------- Layout ---------- */
+  --max-width: 1200px;
+}
+
+/* Tablet: títulos un poco más grandes */
+@media (min-width: 768px) {
+  :root {
+    --font-size-xl: 2rem; /* 32px */
+    --font-size-xxl: 2.75rem; /* 44px */
+  }
+}
+
+/* Escritorio */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-xxl: 3.25rem; /* 52px */
+  }
+}
