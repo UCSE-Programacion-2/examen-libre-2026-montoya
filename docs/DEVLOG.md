@@ -10,8 +10,9 @@
 
 ## Etapa 0 — Setup e Identidad (Issues #1–#2)
 * **PRs cerrados:** `#...`
-* **Resumen técnico y decisiones iniciales:** *(Completar)*
-* **Uso y validación de IA:** *(Indicar si usaste IA, qué sugirió y cómo lo verificaste)*
+* **Resumen técnico y decisiones iniciales:** Creé la rama chore/initial-setup, activé los git hooks (validan Conventional Commits y bloquean el push a main) e instalé las dependencias de backend y frontend. npm run lint pasó sin errores; format:check marcaba los README de backend y frontend, que corregí con npm run format. Configuré el email noreply de GitHub para no exponer mi correo en un repo público, y completé mi usuario y el enfoque de diseño en el README.
+
+* **Uso y validación de IA:** Usé Claude como guía paso a paso: me explicó cada comando y por qué hacerlo, y me ayudó a redactar el enfoque de diseño a partir de la estética que yo elegí. Ejecuté yo misma todos los comandos y verifiqué los resultados con npm run lint, npm run format:check, git status y git log.
 
 ---
 
