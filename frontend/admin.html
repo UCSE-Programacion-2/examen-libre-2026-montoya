@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="styles/variables.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/forms.css" />
+    <link rel="stylesheet" href="styles/admin.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -58,9 +60,254 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="container">
-          <p>Contenido en construcción.</p>
+      <section class="section" aria-label="Gestión de productos">
+        <div class="container admin-layout">
+          <!-- Crear / editar producto -->
+          <section class="panel" aria-labelledby="form-titulo">
+            <h2 id="form-titulo">Crear / editar producto</h2>
+            <form id="form-producto" class="form form-producto">
+              <div class="campo">
+                <label for="producto-name">Nombre</label>
+                <input id="producto-name" name="name" type="text" required minlength="3" />
+              </div>
+              <div class="campo">
+                <label for="producto-price">Precio (ARS)</label>
+                <input id="producto-price" name="price" type="number" min="0" step="1" required />
+              </div>
+              <div class="campo">
+                <label for="producto-category">Categoría</label>
+                <select id="producto-category" name="category" required>
+                  <option value="">Elegí una categoría</option>
+                  <option value="vinos-cava">Vinos de Cava &amp; Altura</option>
+                  <option value="quesos-artesanales">Quesos Artesanales</option>
+                  <option value="fiambres-tablas">Fiambres &amp; Tablas</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="producto-rubro">Rubro</label>
+                <select id="producto-rubro" name="rubro" required>
+                  <option value="">Elegí un rubro</option>
+                  <option value="vinoteca">Vinoteca</option>
+                  <option value="queseria">Quesería</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="producto-origen">Origen</label>
+                <input
+                  id="producto-origen"
+                  name="origen"
+                  type="text"
+                  placeholder="Ej.: Quebrada de Humahuaca, Jujuy"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="producto-graduacion">Graduación o maduración</label>
+                <input
+                  id="producto-graduacion"
+                  name="graduacionOMaduracion"
+                  type="text"
+                  placeholder="Ej.: 14.2% vol. o 6 meses"
+                />
+              </div>
+              <div class="campo">
+                <label for="producto-maridaje">Ideal para acompañar</label>
+                <input
+                  id="producto-maridaje"
+                  name="maridajeSugerido"
+                  type="text"
+                  placeholder="Ej.: Quesos duros y jamón crudo"
+                />
+              </div>
+              <div class="campo">
+                <label for="producto-stock">Stock</label>
+                <input id="producto-stock" name="stock" type="number" min="0" step="1" required />
+              </div>
+              <div class="campo campo-ancho">
+                <label for="producto-image">Imagen (ruta o URL)</label>
+                <input
+                  id="producto-image"
+                  name="image"
+                  type="text"
+                  placeholder="assets/img/malbec.webp"
+                />
+              </div>
+              <div class="campo campo-ancho">
+                <label for="producto-description">Descripción</label>
+                <textarea id="producto-description" name="description"></textarea>
+              </div>
+              <div class="form-acciones">
+                <button class="btn btn-primary" type="submit">Guardar producto</button>
+                <button class="btn btn-secondary" type="reset">Cancelar</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Inventario -->
+          <section class="panel" aria-labelledby="inventario-titulo">
+            <div class="inventario-encabezado">
+              <h2 id="inventario-titulo">Inventario</h2>
+              <p>Mostrando 6 de 12 productos</p>
+            </div>
+            <div
+              class="tabla-scroll"
+              role="region"
+              aria-labelledby="inventario-titulo"
+              tabindex="0"
+            >
+              <table class="tabla">
+                <caption>
+                  Productos cargados con su rubro, precio y stock
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Rubro</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col" class="numero">Precio</th>
+                    <th scope="col" class="numero">Stock</th>
+                    <th scope="col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="inventario-tbody">
+                  <tr>
+                    <th scope="row">Malbec de Altura Quebrada 750ml</th>
+                    <td><span class="badge badge-vinoteca">Vinoteca</span></td>
+                    <td>Vinos de Cava &amp; Altura</td>
+                    <td class="numero">$18.500</td>
+                    <td class="numero">24</td>
+                    <td>
+                      <div class="tabla-acciones">
+                        <button class="btn btn-secondary" type="button" aria-label="Editar Malbec">
+                          Editar
+                        </button>
+                        <button class="btn btn-peligro" type="button" aria-label="Eliminar Malbec">
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Torrontés Jujeño Cosecha Tardía</th>
+                    <td><span class="badge badge-vinoteca">Vinoteca</span></td>
+                    <td>Vinos de Cava &amp; Altura</td>
+                    <td class="numero">$14.200</td>
+                    <td class="numero">18</td>
+                    <td>
+                      <div class="tabla-acciones">
+                        <button
+                          class="btn btn-secondary"
+                          type="button"
+                          aria-label="Editar Torrontés"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          class="btn btn-peligro"
+                          type="button"
+                          aria-label="Eliminar Torrontés"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Queso de Cabra Estacionado 250g</th>
+                    <td><span class="badge badge-queseria">Quesería</span></td>
+                    <td>Quesos Artesanales</td>
+                    <td class="numero">$9.600</td>
+                    <td class="numero">30</td>
+                    <td>
+                      <div class="tabla-acciones">
+                        <button
+                          class="btn btn-secondary"
+                          type="button"
+                          aria-label="Editar Queso de Cabra"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          class="btn btn-peligro"
+                          type="button"
+                          aria-label="Eliminar Queso de Cabra"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pategrás Reserva 300g</th>
+                    <td><span class="badge badge-queseria">Quesería</span></td>
+                    <td>Quesos Artesanales</td>
+                    <td class="numero">$10.500</td>
+                    <td class="numero">22</td>
+                    <td>
+                      <div class="tabla-acciones">
+                        <button
+                          class="btn btn-secondary"
+                          type="button"
+                          aria-label="Editar Pategrás"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          class="btn btn-peligro"
+                          type="button"
+                          aria-label="Eliminar Pategrás"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Jamón Crudo Reserva 200g</th>
+                    <td><span class="badge badge-queseria">Quesería</span></td>
+                    <td>Fiambres &amp; Tablas</td>
+                    <td class="numero">$11.800</td>
+                    <td class="numero">20</td>
+                    <td>
+                      <div class="tabla-acciones">
+                        <button class="btn btn-secondary" type="button" aria-label="Editar Jamón">
+                          Editar
+                        </button>
+                        <button class="btn btn-peligro" type="button" aria-label="Eliminar Jamón">
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tabla Criolla de Altura para 4</th>
+                    <td><span class="badge badge-queseria">Quesería</span></td>
+                    <td>Fiambres &amp; Tablas</td>
+                    <td class="numero">$42.000</td>
+                    <td class="numero"><span class="stock-bajo">8 (bajo)</span></td>
+                    <td>
+                      <div class="tabla-acciones">
+                        <button
+                          class="btn btn-secondary"
+                          type="button"
+                          aria-label="Editar Tabla Criolla"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          class="btn btn-peligro"
+                          type="button"
+                          aria-label="Eliminar Tabla Criolla"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
       </section>
     </main>

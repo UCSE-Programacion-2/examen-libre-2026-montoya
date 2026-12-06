@@ -38,6 +38,7 @@
   width: 72px;
   height: 72px;
   border-radius: var(--radius-md);
+  object-fit: cover;
   background-color: var(--color-pergamino);
 }
 

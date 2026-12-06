@@ -14,9 +14,14 @@
   margin-block: var(--space-md);
 }
 
+/* Foto principal: esquinas redondeadas y marco crema */
+/* Foto principal: esquinas redondeadas y sombra suave */
 .hero-img {
-  width: min(320px, 80%);
-  margin: calc(var(--space-xl) * -1) auto var(--space-md);
+  width: min(560px, 100%);
+  height: auto;
+  margin: var(--space-md) auto var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgb(0, 0, 0, 0.35);
 }
 
 .hero-lead {
@@ -163,21 +168,22 @@
   height: 100%;
 }
 
+/* La foto ocupa todo el ancho de la tarjeta sin deformarse */
 .product-img {
-  display: grid;
-  place-items: center;
-  height: 180px;
-  background: radial-gradient(circle, var(--color-marfil) 0%, var(--color-pergamino) 100%);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-pergamino);
 }
 
 .product-img img {
-  width: 150px;
-  height: 150px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform var(--transition-rapida);
 }
 
 .product-card:hover .product-img img {
-  transform: scale(1.08) rotate(-3deg);
+  transform: scale(1.06);
 }
 
 .product-card .card-body {
@@ -258,8 +264,8 @@
   }
 
   .hero-stickers .sticker:first-child {
-    top: 22%;
-    left: 6%;
+    top: 8%;
+    left: 4%;
   }
 
   .hero-stickers .sticker:last-child {
