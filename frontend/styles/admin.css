@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Cava & Tabla — Backoffice de administración (admin.html)
+   Mobile First: formulario en 1 columna; desde 768px los campos van de a 2.
+   ========================================================================== */
+
+.admin-layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* Sin esto, la tabla ancha estira la columna del grid y la página se desborda */
+.admin-layout > * {
+  min-width: 0;
+}
+
+/* ---------- Formulario de producto ---------- */
+.form-producto {
+  grid-template-columns: 1fr;
+}
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- Tabla de inventario ---------- */
+.inventario-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.inventario-encabezado p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+/* La tabla se desplaza de costado en pantallas chicas sin romper la página */
+.tabla-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-md);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background-color: var(--color-marfil);
+}
+
+.tabla caption {
+  padding: var(--space-sm);
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla thead th {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-ancho);
+  text-transform: uppercase;
+  color: var(--color-crema);
+  background: var(--gradient-vino);
+}
+
+.tabla tbody tr:nth-child(even) {
+  background-color: var(--color-crema);
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--color-pergamino);
+}
+
+.tabla .numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Stock bajo: aviso en color de error (el texto también lo dice) */
+.stock-bajo {
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.tabla-acciones {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.tabla-acciones .btn {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+/* Botón rojo para acciones destructivas como Eliminar */
+.btn-peligro {
+  color: var(--color-error);
+  background-color: transparent;
+  border-color: var(--color-error);
+}
+
+.btn-peligro:hover {
+  color: var(--color-marfil);
+  background-color: var(--color-error);
+}
+
+/* ---------- Tablet: campos de a 2 ---------- */
+@media (min-width: 768px) {
+  .form-producto {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Descripción, imagen y botones ocupan las 2 columnas */
+  .campo-ancho,
+  .form-acciones {
+    grid-column: 1 / -1;
+  }
+}
