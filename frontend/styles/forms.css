@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Cava & Tabla — Formularios y paneles (carrito.html, auth.html y admin.html)
+   ========================================================================== */
+
+/* ---------- Panel: caja blanca con borde dorado arriba ---------- */
+.panel {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-dorado-claro);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-marfil);
+  box-shadow: var(--shadow-card);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+/* ---------- Formularios ---------- */
+.form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.campo label,
+.form legend {
+  font-weight: 700;
+  color: var(--color-borgona);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radius-md);
+  font: inherit;
+  color: var(--color-cafe);
+  background-color: var(--color-crema);
+}
+
+.campo textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  border-color: var(--color-dorado);
+}
+
+/* Texto de ayuda debajo de un campo */
+.campo-ayuda {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-oliva);
+}
+
+/* Grupo de opciones (radio buttons) */
+.form fieldset {
+  margin: 0;
+  padding: var(--space-md);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radius-md);
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+}
+
+.opcion input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-borgona);
+}
+
+/* ---------- Auth: login y registro lado a lado ---------- */
+.auth-grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .auth-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
