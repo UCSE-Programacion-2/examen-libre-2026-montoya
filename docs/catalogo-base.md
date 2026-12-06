@@ -33,6 +33,29 @@ Inspirada en los colores del vino tinto, el queso estacionado, la madera de las 
 | Dorado claro `#d4a64a` | Marrón café `#2b1d14` (footer) | 7.26:1 | ✅ AA |
 | Dorado claro `#d4a64a` | Crema `#f5f0e6` | 1.98:1 | ❌ Solo decorativo, nunca para texto |
 
+### Colores agregados en la Etapa 1
+
+Al diseñar las vistas sumé algunos tonos para dar más profundidad, sin cambiar la paleta base:
+
+| Rol | HEX | Uso |
+| :--- | :--- | :--- |
+| Pergamino | `#ede3cf` | Fondos alternos y detrás de las fotos |
+| Vino profundo | `#3b0d0d` | Final del degradado vino y texto sobre dorado |
+| Dorado brillo | `#e9c46a` | Palabras destacadas sobre fondo vino |
+| Oliva oscuro | `#3a4419` | Final del degradado oliva |
+| Borde | `#e4dccb` | Bordes de tarjetas, campos y tablas |
+| Error | `#9b1c1c` | Botón Eliminar y aviso de stock bajo |
+
+| Texto | Fondo | Contraste | Resultado |
+| :--- | :--- | :---: | :---: |
+| Dorado brillo `#e9c46a` | Borgoña `#7f1d1d` | 6.00:1 | ✅ AA |
+| Vino profundo `#3b0d0d` | Dorado brillo `#e9c46a` | 10.06:1 | ✅ AA |
+| Crema `#f5f0e6` | Oliva oscuro `#3a4419` | 9.15:1 | ✅ AA |
+| Error `#9b1c1c` | Marfil `#fffdf8` | 8.02:1 | ✅ AA |
+| Borgoña `#7f1d1d` | Pergamino `#ede3cf` | 7.87:1 | ✅ AA |
+| Dorado claro `#d4a64a` | Borgoña `#7f1d1d` | 4.46:1 | ❌ Por eso creé el dorado brillo |
+| Dorado brillo `#e9c46a` | Verde oliva `#4d5b23` | 4.43:1 | ❌ Por eso el texto sobre oliva va en crema |
+
 ## Tipografías
 
 - **Títulos:** *Playfair Display* (serif). Elegante y clásica, transmite el estilo de una cava gourmet.
