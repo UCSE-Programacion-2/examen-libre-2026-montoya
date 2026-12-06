@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Cava & Tabla — Detalle de producto (detalle.html)
+   Mobile First: 1 columna en celular y 2 columnas desde tablet (CSS Grid).
+   ========================================================================== */
+
+/* ---------- Enlace "Volver al catálogo" ---------- */
+.volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: var(--space-md);
+  font-weight: 700;
+  color: var(--color-borgona);
+}
+
+/* ---------- Ficha: imagen + información ---------- */
+.detalle {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.detalle-img {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle, var(--color-marfil) 0%, var(--color-pergamino) 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.detalle-img img {
+  width: min(300px, 100%);
+  height: auto;
+}
+
+/* Sticker inclinado en la esquina de la foto */
+.detalle-img .sticker {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+}
+
+.detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.detalle-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.detalle-categoria {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-ancho);
+  text-transform: uppercase;
+  color: var(--color-oliva);
+}
+
+.detalle-titulo,
+.detalle-descripcion,
+.detalle-precio {
+  margin: 0;
+}
+
+.detalle-precio {
+  font-size: var(--font-size-xxl);
+}
+
+/* ---------- Lista de atributos (dl) ---------- */
+.detalle-atributos {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-marfil);
+}
+
+.detalle-atributos div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px dashed var(--color-borde);
+}
+
+.detalle-atributos div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detalle-atributos dt {
+  font-weight: 700;
+  color: var(--color-borgona);
+}
+
+.detalle-atributos dd {
+  margin: 0;
+}
+
+/* ---------- Cantidad + Agregar al carrito ---------- */
+.detalle-compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.detalle-compra label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-weight: 700;
+  color: var(--color-borgona);
+}
+
+.detalle-compra input {
+  width: 6rem;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radius-md);
+  color: var(--color-cafe);
+  background-color: var(--color-crema);
+}
+
+.detalle-compra .btn {
+  flex: 1;
+}
+
+/* ---------- Aviso del combo ---------- */
+.detalle-combo {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  color: var(--color-crema);
+  background: var(--gradient-oliva);
+}
+
+/* ---------- Estado de error: producto no encontrado ---------- */
+.detalle-error {
+  max-width: 32rem;
+  margin: var(--space-xl) auto;
+  padding: var(--space-xl);
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background-color: var(--color-marfil);
+}
+
+.detalle-error-icono {
+  margin: 0;
+  font-size: 3rem;
+}
+
+/* ---------- Tablet y escritorio: 2 columnas ---------- */
+@media (min-width: 768px) {
+  .detalle {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .detalle-img {
+    min-height: 440px;
+  }
+}

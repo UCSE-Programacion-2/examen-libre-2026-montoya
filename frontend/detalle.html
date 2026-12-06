@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="styles/variables.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/detalle.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -50,17 +51,85 @@
     </header>
 
     <main id="contenido" class="site-main">
-      <section class="section section-vino">
+      <section class="section" aria-labelledby="producto-nombre">
         <div class="container">
-          <span class="eyebrow">Ficha del producto</span>
-          <h1>Conocé cada detalle</h1>
-          <p>Origen, maduración y el maridaje ideal de cada producto.</p>
-        </div>
-      </section>
+          <a class="volver" href="index.html#catalogo">← Volver al catálogo</a>
 
-      <section class="section">
-        <div class="container">
-          <p>Contenido en construcción.</p>
+          <!-- Ficha del producto (en la Etapa 3 se completa con fetch) -->
+          <article id="producto" class="detalle">
+            <div class="detalle-img">
+              <span class="sticker" aria-hidden="true">🍷 Vino de altura</span>
+              <img
+                id="producto-imagen"
+                src="assets/img/vino.svg"
+                alt="Botella de Malbec de altura"
+                width="300"
+                height="300"
+              />
+            </div>
+
+            <div class="detalle-info">
+              <div class="detalle-tags">
+                <span id="producto-rubro" class="badge badge-vinoteca">Vinoteca</span>
+                <span id="producto-categoria" class="detalle-categoria"
+                  >Vinos de Cava &amp; Altura</span
+                >
+              </div>
+
+              <h1 id="producto-nombre" class="detalle-titulo">Malbec de Altura Quebrada 750ml</h1>
+
+              <p id="producto-descripcion" class="detalle-descripcion">
+                Malbec de viñedos a más de 2.500 metros en la Quebrada de Humahuaca. Aromas a frutos
+                rojos maduros y violetas, con un final suave y especiado.
+              </p>
+
+              <p id="producto-precio" class="price detalle-precio">$18.500</p>
+
+              <dl class="detalle-atributos">
+                <div>
+                  <dt>Rubro</dt>
+                  <dd id="producto-rubro-texto">Vinoteca</dd>
+                </div>
+                <div>
+                  <dt>Origen</dt>
+                  <dd id="producto-origen">Quebrada de Humahuaca, Jujuy</dd>
+                </div>
+                <div>
+                  <dt>Graduación o maduración</dt>
+                  <dd id="producto-graduacion">14.2% vol.</dd>
+                </div>
+                <div>
+                  <dt>Maridaje sugerido</dt>
+                  <dd id="producto-maridaje">Quesos duros y jamón crudo</dd>
+                </div>
+                <div>
+                  <dt>Stock disponible</dt>
+                  <dd id="producto-stock">24 unidades</dd>
+                </div>
+              </dl>
+
+              <form class="detalle-compra" aria-label="Agregar al carrito">
+                <div>
+                  <label for="cantidad">Cantidad</label>
+                  <input id="cantidad" name="cantidad" type="number" min="1" max="24" value="1" />
+                </div>
+                <button class="btn btn-primary" type="submit">Agregar al carrito</button>
+              </form>
+
+              <p class="detalle-combo">
+                ✨ Sumalo con un queso de la quesería y obtenés un <strong>10% de descuento</strong>
+                (Combo Maridaje Perfecto).
+              </p>
+            </div>
+          </article>
+
+          <!-- Estado de error: se muestra (quitando "hidden") si el producto no existe -->
+          <div id="producto-error" class="detalle-error" role="alert" hidden>
+            <p class="detalle-error-icono" aria-hidden="true">🧀❓</p>
+            <h2>Producto no encontrado</h2>
+            <p>El producto que buscás no existe o no se pudo cargar. Probá de nuevo más tarde.</p>
+            <a class="btn btn-primary" href="index.html#catalogo">Volver al catálogo</a>
+          </div>
         </div>
       </section>
     </main>
