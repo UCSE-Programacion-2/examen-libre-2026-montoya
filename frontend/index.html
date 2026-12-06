@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="styles/variables.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/home.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -50,10 +51,274 @@
     </header>
 
     <main id="contenido" class="site-main">
-      <section class="section">
+      <!-- Hero -->
+      <section class="section section-vino hero" aria-labelledby="hero-titulo">
         <div class="container">
-          <h1>Cava &amp; Tabla</h1>
-          <p>Vinoteca &amp; Quesería / Fiambres Artesanales en Jujuy.</p>
+          <div class="hero-stickers" aria-hidden="true">
+            <span class="sticker">🍷 Vinos de altura</span>
+            <span class="sticker sticker-oliva">🧀 Quesos de autor</span>
+          </div>
+          <span class="eyebrow">Vinoteca &amp; Quesería · Fiambres Artesanales · Jujuy</span>
+          <h1 id="hero-titulo" class="display hero-title">
+            Maridá <span class="highlight">con</span> sabor
+          </h1>
+          <img
+            class="hero-img float"
+            src="assets/img/tabla.svg"
+            alt="Tabla de madera con quesos, fiambres, uvas y una copa de vino"
+            width="320"
+            height="267"
+          />
+          <p class="hero-lead">
+            Vinos de altura de la Quebrada, quesos estacionados y fiambres artesanales en un solo
+            lugar.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#catalogo">Ver catálogo</a>
+            <a class="btn btn-outline-light" href="#combo">Combo −10%</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cinta animada (decorativa) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>🍷 Vinos de altura</span>
+          <span>🧀 Quesos estacionados</span>
+          <span>🥓 Fiambres artesanales</span>
+          <span>✨ Combo maridaje −10%</span>
+          <span>🍷 Vinos de altura</span>
+          <span>🧀 Quesos estacionados</span>
+          <span>🥓 Fiambres artesanales</span>
+          <span>✨ Combo maridaje −10%</span>
+        </div>
+      </div>
+
+      <!-- Banner Combo Maridaje Perfecto -->
+      <section id="combo" class="section section-oliva combo" aria-labelledby="combo-titulo">
+        <div class="container">
+          <span class="eyebrow">Combo Maridaje Perfecto</span>
+          <h2 id="combo-titulo">Vino + queso = 10% de descuento</h2>
+          <ul class="combo-ecuacion">
+            <li class="combo-item">
+              <img
+                src="assets/img/vino.svg"
+                alt="Un producto de la vinoteca"
+                width="64"
+                height="64"
+              />
+            </li>
+            <li class="combo-signo" aria-hidden="true">+</li>
+            <li class="combo-item">
+              <img
+                src="assets/img/queso.svg"
+                alt="Un producto de la quesería"
+                width="64"
+                height="64"
+              />
+            </li>
+            <li class="combo-signo" aria-hidden="true">=</li>
+            <li class="combo-item combo-item-descuento">−10%</li>
+          </ul>
+          <p>
+            Sumá al carrito al menos un producto de la vinoteca y uno de la quesería: el descuento
+            se aplica solo.
+          </p>
+        </div>
+      </section>
+
+      <!-- Catálogo -->
+      <section id="catalogo" class="section" aria-labelledby="catalogo-titulo">
+        <div class="container">
+          <h2 id="catalogo-titulo" class="title-ornament">Nuestros productos</h2>
+
+          <form class="filtros" role="search" aria-label="Filtrar productos">
+            <div class="campo">
+              <label for="filtro-q">Buscar</label>
+              <input
+                id="filtro-q"
+                name="q"
+                type="search"
+                placeholder="Nombre, origen o maridaje (ej. quebrada)"
+              />
+            </div>
+            <div class="campo">
+              <label for="filtro-category">Categoría</label>
+              <select id="filtro-category" name="category">
+                <option value="">Todas</option>
+                <option value="vinos-cava">Vinos de Cava &amp; Altura</option>
+                <option value="quesos-artesanales">Quesos Artesanales</option>
+                <option value="fiambres-tablas">Fiambres &amp; Tablas</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-rubro">Rubro</label>
+              <select id="filtro-rubro" name="rubro">
+                <option value="">Todos</option>
+                <option value="vinoteca">Vinoteca</option>
+                <option value="queseria">Quesería</option>
+              </select>
+            </div>
+            <div class="filtros-acciones">
+              <button class="btn btn-primary" type="submit">Filtrar</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+
+          <ul class="productos-grid">
+            <li>
+              <article class="card product-card">
+                <div class="product-img">
+                  <img
+                    src="assets/img/vino.svg"
+                    alt="Botella de Malbec de altura"
+                    width="150"
+                    height="150"
+                  />
+                </div>
+                <div class="card-body">
+                  <span class="badge badge-vinoteca">Vinoteca</span>
+                  <h3 class="product-title">Malbec de Altura Quebrada 750ml</h3>
+                  <p class="product-meta">Quebrada de Humahuaca, Jujuy · 14.2% vol.</p>
+                  <p class="product-maridaje">Marida con: Quesos duros y jamón crudo</p>
+                  <div class="product-footer">
+                    <p class="price">$18.500</p>
+                    <div class="product-actions">
+                      <a class="btn btn-secondary" href="detalle.html">Ver detalle</a>
+                      <button class="btn btn-primary" type="button">Agregar al carrito</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card product-card">
+                <div class="product-img">
+                  <img
+                    src="assets/img/vino.svg"
+                    alt="Botella de Torrontés jujeño"
+                    width="150"
+                    height="150"
+                  />
+                </div>
+                <div class="card-body">
+                  <span class="badge badge-vinoteca">Vinoteca</span>
+                  <h3 class="product-title">Torrontés Jujeño Cosecha Tardía</h3>
+                  <p class="product-meta">Quebrada de Humahuaca, Jujuy · 11.5% vol.</p>
+                  <p class="product-maridaje">Marida con: Queso azul y postres con frutos secos</p>
+                  <div class="product-footer">
+                    <p class="price">$14.200</p>
+                    <div class="product-actions">
+                      <a class="btn btn-secondary" href="detalle.html">Ver detalle</a>
+                      <button class="btn btn-primary" type="button">Agregar al carrito</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card product-card">
+                <div class="product-img">
+                  <img
+                    src="assets/img/queso.svg"
+                    alt="Queso de cabra estacionado sobre tabla"
+                    width="150"
+                    height="150"
+                  />
+                </div>
+                <div class="card-body">
+                  <span class="badge badge-queseria">Quesería</span>
+                  <h3 class="product-title">Queso de Cabra Estacionado 250g</h3>
+                  <p class="product-meta">Quebrada de Humahuaca, Jujuy · 4 meses estacionado</p>
+                  <p class="product-maridaje">Marida con: Torrontés y vinos blancos frescos</p>
+                  <div class="product-footer">
+                    <p class="price">$9.600</p>
+                    <div class="product-actions">
+                      <a class="btn btn-secondary" href="detalle.html">Ver detalle</a>
+                      <button class="btn btn-primary" type="button">Agregar al carrito</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card product-card">
+                <div class="product-img">
+                  <img
+                    src="assets/img/queso.svg"
+                    alt="Horma de pategrás reserva"
+                    width="150"
+                    height="150"
+                  />
+                </div>
+                <div class="card-body">
+                  <span class="badge badge-queseria">Quesería</span>
+                  <h3 class="product-title">Pategrás Reserva 300g</h3>
+                  <p class="product-meta">Villa María, Córdoba · 6 meses estacionado</p>
+                  <p class="product-maridaje">Marida con: Cabernet franc y Malbec de altura</p>
+                  <div class="product-footer">
+                    <p class="price">$10.500</p>
+                    <div class="product-actions">
+                      <a class="btn btn-secondary" href="detalle.html">Ver detalle</a>
+                      <button class="btn btn-primary" type="button">Agregar al carrito</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card product-card">
+                <div class="product-img">
+                  <img
+                    src="assets/img/fiambre.svg"
+                    alt="Fetas de jamón crudo reserva"
+                    width="150"
+                    height="150"
+                  />
+                </div>
+                <div class="card-body">
+                  <span class="badge badge-queseria">Quesería</span>
+                  <h3 class="product-title">Jamón Crudo Reserva 200g</h3>
+                  <p class="product-meta">Colonia Caroya, Córdoba · Curado 12 meses</p>
+                  <p class="product-maridaje">Marida con: Malbec de altura y espumante</p>
+                  <div class="product-footer">
+                    <p class="price">$11.800</p>
+                    <div class="product-actions">
+                      <a class="btn btn-secondary" href="detalle.html">Ver detalle</a>
+                      <button class="btn btn-primary" type="button">Agregar al carrito</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card product-card">
+                <div class="product-img">
+                  <img
+                    src="assets/img/tabla.svg"
+                    alt="Tabla con quesos, fiambres y uvas"
+                    width="150"
+                    height="150"
+                  />
+                </div>
+                <div class="card-body">
+                  <span class="badge badge-queseria">Quesería</span>
+                  <h3 class="product-title">Tabla Degustación para 2 Personas</h3>
+                  <p class="product-meta">
+                    Elaboración propia, Jujuy · Quesos y fiambres de 60 a 180 días
+                  </p>
+                  <p class="product-maridaje">Marida con: Malbec de altura o espumante</p>
+                  <div class="product-footer">
+                    <p class="price">$24.500</p>
+                    <div class="product-actions">
+                      <a class="btn btn-secondary" href="detalle.html">Ver detalle</a>
+                      <button class="btn btn-primary" type="button">Agregar al carrito</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
         </div>
       </section>
     </main>

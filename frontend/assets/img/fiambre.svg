@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Salame y fetas de jamón crudo</title>
+  <ellipse cx="100" cy="176" rx="76" ry="9" fill="#000" opacity="0.12" />
+  <rect x="22" y="148" width="156" height="24" rx="12" fill="#92400e" />
+  <!-- Salame entero -->
+  <rect x="34" y="96" width="110" height="44" rx="22" fill="#7f1d1d" />
+  <path d="M 50 104 L 50 132 M 70 100 L 70 138 M 90 100 L 90 138 M 110 100 L 110 138 M 130 104 L 130 132" stroke="#f5f0e6" stroke-width="2" opacity="0.6" />
+  <circle cx="152" cy="118" r="20" fill="#5c1414" stroke="#3b0d0d" stroke-width="3" />
+  <circle cx="146" cy="112" r="2.5" fill="#f5d0d0" />
+  <circle cx="156" cy="122" r="2.5" fill="#f5d0d0" />
+  <circle cx="150" cy="126" r="2" fill="#f5d0d0" />
+  <circle cx="158" cy="110" r="2" fill="#f5d0d0" />
+  <!-- Jamón -->
+  <path d="M 30 150 Q 44 128 70 138 Q 86 146 72 156 Q 52 162 30 150 Z" fill="#c2565a" />
+  <path d="M 40 148 Q 54 136 68 144" stroke="#f5d0d0" stroke-width="3" fill="none" />
+  <path d="M 120 154 Q 136 134 160 144 Q 172 152 160 160 Q 140 164 120 154 Z" fill="#d46a6e" />
+</svg>

@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Cava & Tabla — Portada y catálogo (index.html)
+   Mobile First: CSS Grid para la grilla y Flexbox para alinear.
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-title {
+  margin-block: var(--space-md);
+}
+
+.hero-img {
+  width: min(320px, 80%);
+  margin: calc(var(--space-xl) * -1) auto var(--space-md);
+}
+
+.hero-lead {
+  max-width: 34rem;
+  margin-inline: auto;
+  font-size: var(--font-size-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+/* Botón con borde claro para usar sobre el fondo vino */
+.btn-outline-light {
+  color: var(--color-crema);
+  border-color: var(--color-crema);
+}
+
+.btn-outline-light:hover {
+  color: var(--color-vino-profundo);
+  background-color: var(--color-crema);
+}
+
+/* Stickers: en celular van en fila arriba del título */
+.hero-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+/* ---------- Banner Combo Maridaje Perfecto ---------- */
+.combo {
+  text-align: center;
+}
+
+/* Sobre el fondo oliva el dorado no contrasta lo suficiente: usamos crema (6.5:1) */
+.combo .eyebrow {
+  color: var(--color-crema);
+}
+
+.combo-ecuacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-block: var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.combo-item {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--color-vino-profundo);
+  background-color: var(--color-crema);
+  box-shadow: var(--shadow-flotante);
+}
+
+.combo-item img {
+  width: 64px;
+  height: 64px;
+}
+
+.combo-item-descuento {
+  font-family: var(--font-titulos);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  background-color: var(--color-dorado-brillo);
+}
+
+.combo-signo {
+  font-family: var(--font-titulos);
+  font-size: var(--font-size-xl);
+  font-weight: 900;
+  color: var(--color-dorado-brillo);
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: grid;
+  gap: var(--space-md);
+  margin-block: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-marfil);
+  box-shadow: var(--shadow-card);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.campo label {
+  font-weight: 700;
+  color: var(--color-borgona);
+}
+
+.campo input,
+.campo select {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radius-md);
+  color: var(--color-cafe);
+  background-color: var(--color-crema);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+  border-color: var(--color-dorado);
+}
+
+.filtros-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+/* ---------- Grilla de productos ---------- */
+.productos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-img {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  background: radial-gradient(circle, var(--color-marfil) 0%, var(--color-pergamino) 100%);
+}
+
+.product-img img {
+  width: 150px;
+  height: 150px;
+  transition: transform var(--transition-rapida);
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.product-card .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* El badge mide lo que su texto, no todo el ancho de la tarjeta */
+.product-card .badge {
+  align-self: flex-start;
+}
+
+.product-title {
+  margin-block: var(--space-xs) 0;
+}
+
+.product-meta {
+  margin-bottom: 0;
+  font-size: var(--font-size-sm);
+}
+
+.product-maridaje {
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--color-oliva);
+}
+
+.product-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto; /* Empuja precio y botones al fondo de la tarjeta */
+}
+
+.product-footer .price {
+  margin-bottom: 0;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.product-actions .btn {
+  flex: 1;
+  padding-inline: var(--space-md);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .productos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtros {
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+  }
+
+  /* Stickers flotando a los costados del título */
+  .hero-stickers {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .hero-stickers .sticker {
+    position: absolute;
+  }
+
+  .hero-stickers .sticker:first-child {
+    top: 22%;
+    left: 6%;
+  }
+
+  .hero-stickers .sticker:last-child {
+    top: 48%;
+    right: 6%;
+  }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .productos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .combo-item {
+    width: 140px;
+    height: 140px;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Horma de queso estacionado con una porción cortada</title>
+  <ellipse cx="100" cy="176" rx="78" ry="9" fill="#000" opacity="0.12" />
+  <!-- Tabla -->
+  <rect x="20" y="150" width="160" height="22" rx="11" fill="#92400e" />
+  <!-- Horma -->
+  <path d="M 30 112 Q 30 92 90 90 Q 150 92 150 112 L 150 140 Q 150 152 90 154 Q 30 152 30 140 Z" fill="#e9c46a" />
+  <ellipse cx="90" cy="110" rx="60" ry="20" fill="#f4d98a" />
+  <path d="M 30 112 L 30 140 Q 30 152 90 154 Q 150 152 150 140 L 150 112" fill="none" stroke="#b07a1e" stroke-width="3" />
+  <!-- Porción -->
+  <path d="M 128 132 L 182 120 L 182 146 L 128 152 Z" fill="#e9c46a" stroke="#b07a1e" stroke-width="2" />
+  <path d="M 128 132 L 182 120 L 172 112 Z" fill="#f4d98a" />
+  <circle cx="152" cy="138" r="4" fill="#d4a64a" />
+  <circle cx="168" cy="132" r="3" fill="#d4a64a" />
+  <circle cx="70" cy="132" r="5" fill="#d4a64a" />
+  <circle cx="100" cy="140" r="4" fill="#d4a64a" />
+  <!-- Hojas -->
+  <ellipse cx="44" cy="92" rx="12" ry="5" fill="#4d5b23" transform="rotate(-30 44 92)" />
+  <ellipse cx="58" cy="84" rx="12" ry="5" fill="#4d5b23" transform="rotate(20 58 84)" />
+</svg>
