@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Cava & Tabla — Carrito y checkout (carrito.html)
+   Mobile First: todo en 1 columna; desde 1024px el resumen va a la derecha.
+   ========================================================================== */
+
+.carrito-layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.carrito-principal {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* ---------- Lista de productos del carrito ---------- */
+.carrito-lista {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carrito-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-marfil);
+  box-shadow: var(--shadow-card);
+}
+
+.carrito-item-img {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-pergamino);
+}
+
+.carrito-item-info h3 {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-lg);
+}
+
+.carrito-item-info p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+/* Fila de controles: cantidad, subtotal y eliminar (ocupa todo el ancho) */
+.carrito-item-controles {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.cantidad-control {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-crema);
+}
+
+.cantidad-control button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-borgona);
+  background: none;
+  cursor: pointer;
+}
+
+.cantidad-control button:hover {
+  background-color: var(--color-pergamino);
+}
+
+.cantidad-control output {
+  min-width: 2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.carrito-item-controles .price {
+  margin: 0;
+}
+
+.btn-eliminar {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-error);
+  background: none;
+  cursor: pointer;
+}
+
+.btn-eliminar:hover {
+  background-color: var(--color-pergamino);
+}
+
+/* ---------- Aviso del Combo Maridaje Perfecto ---------- */
+.combo-aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  color: var(--color-crema);
+  background: var(--gradient-oliva);
+}
+
+.combo-aviso[hidden] {
+  display: none; /* Sin esto, display: flex le gana a hidden */
+}
+
+.combo-aviso-icono {
+  font-size: 2rem;
+}
+
+/* Versión "todavía no se activa": borde punteado y fondo claro */
+.combo-aviso-pendiente {
+  border: 2px dashed var(--color-oliva);
+  color: var(--color-cafe);
+  background: var(--color-marfil);
+}
+
+/* ---------- Resumen del pedido ---------- */
+.resumen dl {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-lg);
+}
+
+.resumen-linea {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.resumen-linea dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap; /* El monto nunca se parte en dos renglones */
+}
+
+.resumen-descuento {
+  color: var(--color-oliva);
+}
+
+.resumen-total {
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--color-borde);
+  font-family: var(--font-titulos);
+  font-size: var(--font-size-xl);
+  color: var(--color-borgona);
+}
+
+.resumen .btn {
+  width: 100%;
+}
+
+/* ---------- Escritorio: lista + checkout a la izquierda, resumen a la derecha ---------- */
+@media (min-width: 1024px) {
+  .carrito-layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+
+  .resumen {
+    position: sticky;
+    top: 7rem;
+  }
+}

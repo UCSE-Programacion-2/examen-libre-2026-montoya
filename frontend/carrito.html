@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="styles/variables.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/forms.css" />
+    <link rel="stylesheet" href="styles/carrito.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -58,9 +60,166 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="container">
-          <p>Contenido en construcción.</p>
+      <section class="section" aria-label="Detalle del pedido">
+        <div class="container carrito-layout">
+          <div class="carrito-principal">
+            <!-- Productos del carrito (en la Etapa 3 se generan con JS desde localStorage) -->
+            <section aria-labelledby="carrito-titulo">
+              <h2 id="carrito-titulo">Productos</h2>
+              <ul id="carrito-lista" class="carrito-lista">
+                <li class="carrito-item">
+                  <img
+                    class="carrito-item-img"
+                    src="assets/img/vino.svg"
+                    alt=""
+                    width="72"
+                    height="72"
+                  />
+                  <div class="carrito-item-info">
+                    <span class="badge badge-vinoteca">Vinoteca</span>
+                    <h3>Malbec de Altura Quebrada 750ml</h3>
+                    <p>Precio unitario: $18.500</p>
+                  </div>
+                  <div class="carrito-item-controles">
+                    <div class="cantidad-control">
+                      <button type="button" aria-label="Quitar una unidad de Malbec">−</button>
+                      <output aria-label="Cantidad de Malbec">1</output>
+                      <button type="button" aria-label="Sumar una unidad de Malbec">+</button>
+                    </div>
+                    <p class="price">$18.500</p>
+                    <button
+                      class="btn-eliminar"
+                      type="button"
+                      aria-label="Eliminar Malbec del carrito"
+                    >
+                      🗑 Eliminar
+                    </button>
+                  </div>
+                </li>
+                <li class="carrito-item">
+                  <img
+                    class="carrito-item-img"
+                    src="assets/img/queso.svg"
+                    alt=""
+                    width="72"
+                    height="72"
+                  />
+                  <div class="carrito-item-info">
+                    <span class="badge badge-queseria">Quesería</span>
+                    <h3>Pategrás Reserva 300g</h3>
+                    <p>Precio unitario: $10.500</p>
+                  </div>
+                  <div class="carrito-item-controles">
+                    <div class="cantidad-control">
+                      <button type="button" aria-label="Quitar una unidad de Pategrás">−</button>
+                      <output aria-label="Cantidad de Pategrás">1</output>
+                      <button type="button" aria-label="Sumar una unidad de Pategrás">+</button>
+                    </div>
+                    <p class="price">$10.500</p>
+                    <button
+                      class="btn-eliminar"
+                      type="button"
+                      aria-label="Eliminar Pategrás del carrito"
+                    >
+                      🗑 Eliminar
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Aviso del combo: se muestra cuando hay al menos 1 vino y 1 queso -->
+            <p id="combo-activo" class="combo-aviso" role="status">
+              <span class="combo-aviso-icono" aria-hidden="true">🎉</span>
+              <span>
+                <strong>¡Combo Maridaje Perfecto activado!</strong> Tenés un vino y un producto de
+                la quesería: te descontamos un 10%.
+              </span>
+            </p>
+
+            <!-- Aviso alternativo: se muestra (quitando "hidden") si todavía falta vino o queso -->
+            <p id="combo-pendiente" class="combo-aviso combo-aviso-pendiente" hidden>
+              <span class="combo-aviso-icono" aria-hidden="true">🍷🧀</span>
+              <span
+                >Sumá un vino y un producto de la quesería para activar el 10% de descuento.</span
+              >
+            </p>
+
+            <!-- Checkout simulado -->
+            <section class="panel" aria-labelledby="checkout-titulo">
+              <h2 id="checkout-titulo">Datos para el pedido</h2>
+              <form id="form-checkout" class="form">
+                <div class="campo">
+                  <label for="checkout-nombre">Nombre y apellido</label>
+                  <input
+                    id="checkout-nombre"
+                    name="nombre"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    minlength="3"
+                  />
+                </div>
+
+                <fieldset>
+                  <legend>¿Cómo lo recibís?</legend>
+                  <label class="opcion">
+                    <input type="radio" name="entrega" value="envio" checked />
+                    Envío a domicilio
+                  </label>
+                  <label class="opcion">
+                    <input type="radio" name="entrega" value="retiro" />
+                    Retiro en el local (Av. Belgrano 1250)
+                  </label>
+                </fieldset>
+
+                <div class="campo">
+                  <label for="checkout-direccion">Dirección de envío</label>
+                  <input
+                    id="checkout-direccion"
+                    name="direccion"
+                    type="text"
+                    autocomplete="street-address"
+                    aria-describedby="direccion-ayuda"
+                  />
+                  <p id="direccion-ayuda" class="campo-ayuda">
+                    Solo si elegiste envío a domicilio.
+                  </p>
+                </div>
+
+                <div class="campo">
+                  <label for="checkout-notas">Notas (opcional)</label>
+                  <textarea
+                    id="checkout-notas"
+                    name="notas"
+                    placeholder="Ej.: es para regalo, tocar timbre 2B"
+                  ></textarea>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Confirmar pedido</button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Resumen con Subtotal, Descuento y Total -->
+          <aside class="panel resumen" aria-labelledby="resumen-titulo">
+            <h2 id="resumen-titulo">Resumen</h2>
+            <dl>
+              <div class="resumen-linea">
+                <dt>Subtotal</dt>
+                <dd id="resumen-subtotal">$29.000</dd>
+              </div>
+              <div class="resumen-linea resumen-descuento">
+                <dt>Descuento Combo Maridaje Perfecto (−10%)</dt>
+                <dd id="resumen-descuento">−$2.900</dd>
+              </div>
+              <div class="resumen-linea resumen-total">
+                <dt>Total final</dt>
+                <dd id="resumen-total">$26.100</dd>
+              </div>
+            </dl>
+            <a class="btn btn-secondary" href="index.html#catalogo">Seguir comprando</a>
+          </aside>
         </div>
       </section>
     </main>
