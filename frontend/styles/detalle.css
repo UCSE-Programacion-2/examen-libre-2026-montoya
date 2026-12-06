@@ -21,18 +21,19 @@
 
 .detalle-img {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 300px;
-  padding: var(--space-lg);
+  overflow: hidden;
   border-radius: var(--radius-lg);
-  background: radial-gradient(circle, var(--color-marfil) 0%, var(--color-pergamino) 100%);
+  background-color: var(--color-pergamino);
   box-shadow: var(--shadow-card);
 }
 
+/* La foto llena el recuadro (cuadrado) sin deformarse */
 .detalle-img img {
-  width: min(300px, 100%);
+  display: block;
+  width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
 }
 
 /* Sticker inclinado en la esquina de la foto */
@@ -166,9 +167,5 @@
   .detalle {
     grid-template-columns: 1fr 1fr;
     align-items: start;
-  }
-
-  .detalle-img {
-    min-height: 440px;
   }
 }
