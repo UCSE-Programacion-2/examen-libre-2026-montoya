@@ -1,4 +1,5 @@
 import express from 'express';
+import authRoutes from './routes/auth.routes.js';
 
 const app = express();
 
@@ -14,4 +15,6 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Rutas de autenticación: /api/auth/register y /api/auth/login
+app.use('/api/auth', authRoutes);
 export default app;
