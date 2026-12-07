@@ -285,3 +285,26 @@
     height: 140px;
   }
 }
+
+
+/* Estados del catálogo: cargando, sin resultados y error */
+.catalogo-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-marfil);
+  text-align: center;
+}
+
+.catalogo-estado[hidden] {
+  display: none;
+}
+
+.catalogo-estado-error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
