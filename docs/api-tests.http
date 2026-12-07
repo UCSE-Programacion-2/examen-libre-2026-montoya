@@ -1,6 +1,5 @@
 ### Colección de Pruebas HTTP — Cava & Tabla (Extensión REST Client de VS Code)
 ### Completar y verificar todos los casos en el Issue #15 (Etapa 2)
-
 @baseUrl = http://localhost:4000/api
 @adminToken = REEMPLAZAR_CON_TOKEN_ADMIN
 @userToken = REEMPLAZAR_CON_TOKEN_USER
@@ -35,6 +34,15 @@ Content-Type: application/json
 {
   "email": "admin@cava-y-tabla.test",
   "password": "ClaveIncorrecta"
+}
+
+### 4b. Login como usuario común (200 — copiar token a @userToken)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@cava-y-tabla.test",
+  "password": "Password123!"
 }
 
 ### 5. Listar todos los productos (200)
@@ -115,3 +123,81 @@ Authorization: Bearer {{adminToken}}
 ### 13. Eliminar producto con token ADMIN (200)
 DELETE {{baseUrl}}/products/{{productId}}
 Authorization: Bearer {{adminToken}}
+
+
+### 14. Eliminar el mismo producto otra vez (404)
+DELETE {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+
+### 15. Editar con ID inválido (400)
+PUT {{baseUrl}}/products/id-invalido-123
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "price": 1000
+}
+
+### 16. Crear producto con datos inválidos (400)
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Producto roto",
+  "price": -5,
+  "category": "bebidas",
+  "rubro": "vinoteca"
+}
+
+
+
+### 17. Registro con email ya existente (409)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Usuario Prueba",
+  "email": "usuario@cava-y-tabla.test",
+  "password": "Password123!"
+}
+
+### 18. Registro con datos inválidos (400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "no-es-un-email",
+  "password": "123"
+}
+
+### 19. Intento de registrarse como admin: se ignora el role (201 con role "user")
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Intento Admin",
+  "email": "intento-admin@cava-y-tabla.test",
+  "password": "Password123!",
+  "role": "admin"
+}
+
+### 20. Perfil del usuario logueado (200)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{userToken}}
+
+### 21. Perfil sin token (401)
+GET {{baseUrl}}/auth/me
+
+### 22. Filtrar por categoría (200)
+GET {{baseUrl}}/products?category=quesos-artesanales
+
+### 23. Filtros combinados: rubro + búsqueda (200)
+GET {{baseUrl}}/products?rubro=queseria&q=tandil
+
+### 24. Producto con ID válido pero inexistente (404)
+GET {{baseUrl}}/products/000000000000000000000000
+
+### 25. Ruta inexistente (404)
+GET {{baseUrl}}/no-existe
