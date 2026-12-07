@@ -1,5 +1,6 @@
 import { apiRequest } from '../api/api.js';
 import { crearTarjetaProducto } from '../components/productCard.js';
+import { actualizarContador } from '../utils/cart-storage.js';
 
 const form = document.querySelector('.filtros');
 const grid = document.querySelector('#productos-grid');
@@ -73,6 +74,14 @@ form.addEventListener('submit', (evento) => {
 form.addEventListener('reset', () => {
   setTimeout(cargarProductos);
 });
+
+// Al cambiar Categoría o Rubro se filtra automáticamente, sin tocar "Filtrar"
+form.addEventListener('change', () => {
+  cargarProductos();
+});
+
+// Muestra en el header la cantidad de productos del carrito
+actualizarContador();
 
 // Primera carga al abrir la página
 cargarProductos();

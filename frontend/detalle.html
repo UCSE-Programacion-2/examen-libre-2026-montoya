@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
     <link rel="stylesheet" href="styles/detalle.css" />
+    <script type="module" src="src/views/product-detail.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -55,79 +56,72 @@
         <div class="container">
           <a class="volver" href="index.html#catalogo">← Volver al catálogo</a>
 
-          <!-- Ficha del producto (en la Etapa 3 se completa con fetch) -->
-          <article id="producto" class="detalle">
+          <!-- Estado de carga: se ve mientras se consulta la API -->
+          <p id="producto-cargando" class="detalle-cargando" role="status">Cargando producto…</p>
+
+          <!-- Ficha del producto: se completa con los datos de GET /api/products/:id -->
+          <article id="producto" class="detalle" hidden>
             <div class="detalle-img">
-              <span class="sticker" aria-hidden="true">🍷 Vino de altura</span>
-              <img
-                id="producto-imagen"
-                src="assets/img/malbec.webp"
-                alt="Botella de Malbec de altura"
-                width="300"
-                height="300"
-              />
+              <span id="producto-sticker" class="sticker" aria-hidden="true"></span>
+              <img id="producto-imagen" src="" alt="" width="300" height="300" />
             </div>
 
             <div class="detalle-info">
               <div class="detalle-tags">
-                <span id="producto-rubro" class="badge badge-vinoteca">Vinoteca</span>
-                <span id="producto-categoria" class="detalle-categoria"
-                  >Vinos de Cava &amp; Altura</span
-                >
+                <span id="producto-rubro" class="badge"></span>
+                <span id="producto-categoria" class="detalle-categoria"></span>
               </div>
 
-              <h1 id="producto-nombre" class="detalle-titulo">Malbec de Altura Quebrada 750ml</h1>
-
-              <p id="producto-descripcion" class="detalle-descripcion">
-                Malbec de viñedos a más de 2.500 metros en la Quebrada de Humahuaca. Aromas a frutos
-                rojos maduros y violetas, con un final suave y especiado.
-              </p>
-
-              <p id="producto-precio" class="price detalle-precio">$18.500</p>
+              <h1 id="producto-nombre" class="detalle-titulo"></h1>
+              <p id="producto-descripcion" class="detalle-descripcion"></p>
+              <p id="producto-precio" class="price detalle-precio"></p>
 
               <dl class="detalle-atributos">
                 <div>
                   <dt>Rubro</dt>
-                  <dd id="producto-rubro-texto">Vinoteca</dd>
+                  <dd id="producto-rubro-texto"></dd>
                 </div>
                 <div>
                   <dt>Origen</dt>
-                  <dd id="producto-origen">Quebrada de Humahuaca, Jujuy</dd>
+                  <dd id="producto-origen"></dd>
                 </div>
                 <div>
                   <dt>Graduación o maduración</dt>
-                  <dd id="producto-graduacion">14.2% vol.</dd>
+                  <dd id="producto-graduacion"></dd>
                 </div>
                 <div>
                   <dt>Ideal para acompañar</dt>
-                  <dd id="producto-maridaje">Quesos duros y jamón crudo</dd>
+                  <dd id="producto-maridaje"></dd>
                 </div>
                 <div>
                   <dt>Stock disponible</dt>
-                  <dd id="producto-stock">24 unidades</dd>
+                  <dd id="producto-stock"></dd>
                 </div>
               </dl>
 
-              <form class="detalle-compra" aria-label="Agregar al carrito">
+              <form id="form-compra" class="detalle-compra" aria-label="Agregar al carrito">
                 <div>
                   <label for="cantidad">Cantidad</label>
-                  <input id="cantidad" name="cantidad" type="number" min="1" max="24" value="1" />
+                  <input id="cantidad" name="cantidad" type="number" min="1" value="1" />
                 </div>
-                <button class="btn btn-primary" type="submit">Agregar al carrito</button>
+                <button id="boton-agregar" class="btn btn-primary" type="submit">
+                  Agregar al carrito
+                </button>
               </form>
+              <p id="producto-agregado" class="detalle-agregado" role="status"></p>
 
               <p class="detalle-combo">
-                ✨ Sumalo con un queso de la quesería y obtenés un <strong>10% de descuento</strong>
-                (Combo Maridaje Perfecto).
+                ✨ <span id="producto-combo-texto"></span> y obtenés un
+                <strong>10% de descuento</strong> (Combo Maridaje Perfecto).
               </p>
             </div>
           </article>
 
-          <!-- Estado de error: se muestra (quitando "hidden") si el producto no existe -->
+          <!-- Estado de error: falta el id, es inválido (400) o no existe (404) -->
           <div id="producto-error" class="detalle-error" role="alert" hidden>
             <p class="detalle-error-icono" aria-hidden="true">🧀❓</p>
-            <h2>Producto no encontrado</h2>
-            <p>El producto que buscás no existe o no se pudo cargar. Probá de nuevo más tarde.</p>
+            <h2 id="producto-error-titulo">Producto no encontrado</h2>
+            <p id="producto-error-mensaje">El producto que buscás no existe.</p>
             <a class="btn btn-primary" href="index.html#catalogo">Volver al catálogo</a>
           </div>
         </div>
