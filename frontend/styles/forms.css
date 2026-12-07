@@ -97,3 +97,17 @@
     align-items: start;
   }
 }
+
+/* Mensajes de los formularios (login, registro, checkout) */
+.form-mensaje {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.form-mensaje-error {
+  color: var(--color-error);
+}
+
+.form-mensaje-exito {
+  color: var(--color-oliva);
+}
