@@ -30,10 +30,10 @@ Copiar `.env.example` a `.env` y completar: `PORT` (4000), `MONGO_URI` (Atlas o 
 
 Los crea `npm run seed` (con la contraseña hasheada con bcryptjs). Usan el dominio `.test`, que no existe en internet.
 
-| Rol | Email | Contraseña |
-| :--- | :--- | :--- |
-| admin | `admin@cava-y-tabla.test` | `AdminPassword123!` |
-| user | `usuario@cava-y-tabla.test` | `Password123!` |
+| Rol   | Email                       | Contraseña          |
+| :---- | :-------------------------- | :------------------ |
+| admin | `admin@cava-y-tabla.test`   | `AdminPassword123!` |
+| user  | `usuario@cava-y-tabla.test` | `Password123!`      |
 
 ## Seed idempotente
 
