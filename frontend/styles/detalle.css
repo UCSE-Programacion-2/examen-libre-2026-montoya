@@ -169,3 +169,21 @@
     align-items: start;
   }
 }
+
+/* "hidden" tiene que ganarle al display: grid de .detalle */
+.detalle[hidden],
+.detalle-error[hidden] {
+  display: none;
+}
+
+.detalle-cargando {
+  padding: var(--space-xl);
+  text-align: center;
+  font-style: italic;
+}
+
+.detalle-agregado {
+  min-height: 1.5em; /* reserva el lugar del mensaje para que la página no "salte" */
+  color: var(--color-oliva);
+  font-weight: 700;
+}
