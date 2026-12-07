@@ -34,3 +34,53 @@ export async function getProductById(req, res) {
   }
   return res.status(200).json({ item });
 }
+
+// Solo estos campos se aceptan del body: si mandan _id, createdAt u otros, se ignoran
+const CAMPOS_PERMITIDOS = [
+  'name',
+  'price',
+  'category',
+  'rubro',
+  'description',
+  'image',
+  'origen',
+  'graduacionOMaduracion',
+  'maridajeSugerido',
+  'stock',
+];
+
+function tomarCamposPermitidos(body) {
+  const datos = {};
+  for (const campo of CAMPOS_PERMITIDOS) {
+    if (body?.[campo] !== undefined) datos[campo] = body[campo];
+  }
+  return datos;
+}
+
+function productoNoEncontrado(res) {
+  return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Producto no encontrado' } });
+}
+
+// POST /api/products (admin)
+export async function createProduct(req, res) {
+  // Si falla una validación del Schema, Mongoose lanza ValidationError y el errorHandler responde 400
+  const item = await Product.create(tomarCamposPermitidos(req.body));
+  return res.status(201).json({ item });
+}
+
+// PUT/PATCH /api/products/:id (admin)
+export async function updateProduct(req, res) {
+  const item = await Product.findByIdAndUpdate(req.params.id, tomarCamposPermitidos(req.body), {
+    new: true, // devuelve el producto YA actualizado
+    runValidators: true, // aplica las validaciones del Schema también al editar (ej: price >= 0)
+  });
+  if (!item) return productoNoEncontrado(res);
+  return res.status(200).json({ item });
+}
+
+// DELETE /api/products/:id (admin)
+export async function deleteProduct(req, res) {
+  const item = await Product.findByIdAndDelete(req.params.id);
+  if (!item) return productoNoEncontrado(res);
+  return res.status(200).json({ message: 'Producto eliminado', item });
+}
