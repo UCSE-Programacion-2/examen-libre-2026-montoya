@@ -1,6 +1,7 @@
 import express from 'express';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js';
 import authRoutes from './routes/auth.routes.js';
+import productsRoutes from './routes/products.routes.js';
 
 const app = express();
 
@@ -18,6 +19,9 @@ app.get('/api/health', (req, res) => {
 
 // Rutas de autenticación: /api/auth/register, /login y /me
 app.use('/api/auth', authRoutes);
+
+// Rutas de productos (públicas por ahora; las de admin llegan en el Issue #14)
+app.use('/api/products', productsRoutes);
 
 // SIEMPRE al final: si ninguna ruta respondió, es 404; y cualquier error cae en errorHandler
 app.use(notFoundHandler);
