@@ -39,11 +39,29 @@
 
 ---
 
-## Etapa 2 — Backend Core & API REST (Issues #9–#15)
-* **PRs cerrados:** `#...`
-* **Decisiones de Modelado NoSQL y Seguridad (ADR-002):** *(Estructura del schema `Product`, validaciones, hashing `bcryptjs`, estrategia `JWT` y anonimización Ley 25.326)*
-* **Bloqueos resueltos:** *(Completar)*
-* **Uso y validación de IA:** *(Completar)*
+* **PRs cerrados:** `#31` (servidor Express y `/api/health`), `#32` (conexión a MongoDB), `#33` (User, registro y login), `#34` (middlewares), `#35` (Product y lectura con filtros), `#36` (CRUD admin) y el PR del Issue #15 (seed y pruebas HTTP).
+
+* **Decisiones de Modelado NoSQL y Seguridad (ADR-002):**
+  * **Arquitectura MVC:** `app.js` configura Express y las rutas; `server.js` valida el entorno, conecta a la base y recién ahí escucha (top-level await). Separé `models/`, `controllers/`, `routes/` y `middlewares/` para que cada archivo tenga una sola responsabilidad.
+  * **Base de datos:** MongoDB Atlas (cluster gratuito M0) con un usuario de base exclusivo para este proyecto. La URI y el `JWT_SECRET` viven solo en `.env`; en el repo está `.env.example` con valores ficticios. Uso el puerto 4000 que define `docs/api-contract.md`.
+  * **Schema `Product`:** una sola colección para el catálogo híbrido. `rubro` (`vinoteca`/`queseria`) separa los dos negocios y es la base del Combo Maridaje Perfecto; `category` usa un `enum` con las 3 categorías. `price` y `stock` tienen `min: 0`, y los campos del dominio (`origen`, `graduacionOMaduracion`, `maridajeSugerido`) son obligatorios. `image` tiene por defecto el SVG de la tabla como fallback.
+  * **Filtros:** el objeto de búsqueda se arma dinámicamente, agregando cada filtro solo si viene en la URL, así funcionan solos o combinados. `q` usa una regex case-insensitive **escapada** sobre `name`, `origen` y `maridajeSugerido`.
+  * **Contraseñas:** hash con `bcryptjs` (salt 10); el campo `password` tiene `select: false` para que nunca se devuelva por error.
+  * **JWT:** el token lleva `{ id, role }`, se firma con `JWT_SECRET` y vence a las 8 h. El servidor no guarda sesiones: `verifyToken` valida la firma en cada petición.
+  * **Roles:** el registro ignora el campo `role` del body, así que nadie puede autoasignarse admin. Las rutas de escritura usan la cadena `verifyToken → requireAdmin → validateObjectId` (401 → 403 → 400).
+  * **Errores:** un `errorHandler` central responde siempre `{ error: { code, message } }`: JSON mal formado y validaciones de Mongoose dan 400, duplicados 409, y lo inesperado 500 sin stack trace. El login falla con un mensaje genérico para no revelar qué emails existen.
+  * **Ley 25.326:** los usuarios del seed son ficticios (dominio `.test`) y ningún dato real ni credencial está en el repositorio.
+  * **Seed idempotente:** borra y vuelve a cargar los 12 productos, y hace *upsert* por email de los 2 usuarios: correrlo varias veces deja la base igual.
+
+* **Bloqueos resueltos:**
+  * `.env.example` no se podía subir porque `**/.env.*` lo ignoraba: agregué la excepción `!**/.env.example` en `.gitignore`.
+  * Las carpetas MVC ya venían con `.gitkeep` desde la plantilla, por eso el primer commit decía "nothing to commit".
+  * En Atlas, el asistente proponía clusters pagos (M30/M10) y el gratuito estaba pausado por inactividad: usé el cluster FREE existente y lo reactivé con *Resume*.
+  * `querySrv ECONNREFUSED` al conectar: Node no resolvía el registro SRV de `mongodb+srv` en mi red. Lo diagnostiqué comparando con el DNS de Google y lo resolví con `dns.setServers` en `config/db.js`.
+  * Token de admin con rol `user`: lo había pedido antes de cambiar el rol en la base. Aprendí que el rol queda dentro del JWT y que hay que volver a loguearse.
+  * Pegué la función `me` en el middleware además del controlador; lo detecté antes del commit y lo restauré con `git restore`.
+
+* **Uso y validación de IA:** usé Claude como guía paso a paso: me explicaba cada concepto (middleware, bcrypt, JWT, 401 vs 403, idempotencia) y me daba el código que yo copiaba, ejecutaba y probaba. Validé cada endpoint con curl y después con REST Client (`docs/api-tests.http`), revisé los datos en MongoDB Compass y corrí `npm run lint` antes de cada commit. Los textos de las descripciones de los productos los revisé y adapté al tono del sitio.
 
 ---
 
