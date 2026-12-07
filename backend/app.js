@@ -1,4 +1,5 @@
 import express from 'express';
+import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js';
 import authRoutes from './routes/auth.routes.js';
 
 const app = express();
@@ -15,6 +16,11 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Rutas de autenticación: /api/auth/register y /api/auth/login
+// Rutas de autenticación: /api/auth/register, /login y /me
 app.use('/api/auth', authRoutes);
+
+// SIEMPRE al final: si ninguna ruta respondió, es 404; y cualquier error cae en errorHandler
+app.use(notFoundHandler);
+app.use(errorHandler);
+
 export default app;

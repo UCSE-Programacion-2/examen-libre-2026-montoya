@@ -67,3 +67,12 @@ export async function login(req, res) {
 
   return res.status(200).json({ token, user: toPublicUser(user) });
 }
+
+// GET /api/auth/me (protegida con verifyToken)
+export async function me(req, res) {
+  const user = await User.findById(req.user.id);
+  if (!user) {
+    return sendError(res, 404, 'NOT_FOUND', 'Usuario no encontrado');
+  }
+  return res.status(200).json({ user: toPublicUser(user) });
+}
