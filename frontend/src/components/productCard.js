@@ -51,6 +51,10 @@ export function crearTarjetaProducto(producto) {
   botonAgregar.type = 'button';
   botonAgregar.dataset.id = producto._id; // el carrito lo usa en el Issue #20
   botonAgregar.setAttribute('aria-label', `Agregar ${producto.name} al carrito`);
+  if (producto.stock === 0) {
+    botonAgregar.disabled = true;
+    botonAgregar.textContent = 'Sin stock';
+  }
 
   const acciones = crear('div', 'product-actions');
   acciones.append(linkDetalle, botonAgregar);
