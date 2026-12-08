@@ -128,3 +128,16 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Aviso de acceso restringido (usuarios que no son admin) */
+.acceso-restringido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.acceso-restringido-icono {
+  font-size: var(--font-size-xxl);
+}

@@ -66,7 +66,23 @@
 ---
 
 ## Etapa 3 — Integración JS Vanilla (Issues #16–#21)
-* **PRs cerrados:** `#...`
-* **Decisiones de Integración Cliente-Servidor (ADR-003):** *(Configuración CORS, diseño de `api.js`, manejo de sesión, implementación del **Combo Maridaje Perfecto (-10%)** y CRUD Admin)*
-* **Bloqueos resueltos:** *(Completar)*
-* **Uso y validación de IA:** *(Completar)*
+* **PRs cerrados:** #38 (#16), #39 (#17), #40 (#18), #41 (#19), #42 (#20) y el PR del Issue #21 (CRUD Admin).
+
+### Decisiones de Integración Cliente-Servidor (ADR-003)
+* **CORS:** el backend solo acepta pedidos del origen del frontend (`FRONTEND_ORIGIN` y Live Server en `127.0.0.1:5500` / `localhost:5500`) y permite el header `Authorization` para mandar el token.
+* **`api.js`:** hice una sola función `apiRequest()` que arma la URL con `API_BASE_URL`, agrega el token si existe y, si la respuesta no es `ok`, lanza un error con `status` y `code`. Así todas las vistas manejan los errores igual.
+* **Sesión:** al hacer login guardo el token en `localStorage` (`cyt_token`) y los datos del usuario (`cyt_usuario`). El navbar cambia según el rol (invitado, usuario o admin). Al cerrar sesión borro las dos claves.
+* **Carrito y Combo Maridaje Perfecto:** el carrito se guarda en `localStorage` (`cyt_carrito`). `calcularTotales()` revisa si hay al menos un producto del rubro `vinoteca` y uno de `queseria`; si se cumple, aplica 10% de descuento y muestra Subtotal, Descuento (-10%) y Total Final.
+* **CRUD Admin:** `admin.html` solo muestra el panel si el usuario es admin. Lista con `GET /api/products`, crea con `POST`, edita con `PUT` (el mismo formulario cambia a "modo edición") y elimina con `DELETE` previa confirmación. Si el backend responde 401 cierro la sesión y mando al login; si responde 403 muestro un mensaje.
+* **Seguridad en el DOM:** armo el HTML con `createElement` y `textContent` (no `innerHTML` con datos del servidor) para evitar XSS.
+
+### Bloqueos resueltos
+* Página en blanco por escribir `<script type="module" ... />`: la etiqueta `script` no se puede autocerrar, hay que usar `></script>`.
+* El catálogo mostraba solo 6 productos y los filtros no respondían: corregí el renderizado y agregué el evento `change` para que filtre automáticamente.
+* El contador del carrito no se actualizaba al agregar desde el catálogo: usé delegación de eventos en la grilla y llamo a `actualizarContador()` después de agregar.
+* Token de admin con rol `user`: el rol viaja dentro del JWT, así que después de cambiar el rol en la base hay que volver a iniciar sesión.
+
+### Uso y validación de IA
+* Usé Claude (Anthropic) como guía paso a paso: me explicó cada archivo y yo escribí, ejecuté y commiteé el código.
+* Validé cada funcionalidad probando en el navegador (Live Server + DevTools: Console y Network) y con `docs/api-tests.http` (REST Client).
+* Revisé que el código cumpla la consigna (nombres de archivos, Conventional Commits, `npm run lint` sin errores).

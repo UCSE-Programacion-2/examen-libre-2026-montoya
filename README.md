@@ -82,9 +82,13 @@ npm run lint
 ```
 
 ### Credenciales Ficticias de Prueba (Seed — Ley 25.326)
-*(Completar en Etapa 2 — Issue #15 con los usuarios ficticios generados por `npm run seed`)*
-* **Admin:** `admin@cava-y-tabla.test` / `[completar]`
-* **Cliente:** `cliente@cava-y-tabla.test` / `[completar]`
+Usuarios ficticios generados por `npm run seed`:
+* **Admin:** `admin@cava-y-tabla.test` / `AdminPassword123!`
+* **Cliente:** `usuario@cava-y-tabla.test` / `Password123!`
+
+### Cómo probar
+* **Frontend:** abrir `frontend/index.html` con Live Server (con el backend corriendo en el puerto 4000).
+* **API:** abrir `docs/api-tests.http` con la extensión REST Client de VS Code.
 
 ---
 
