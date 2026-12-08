@@ -425,3 +425,34 @@ a:hover {
     padding-block: calc(var(--space-xxl) * 1.5);
   }
 }
+
+/* "hidden" siempre oculta, aunque la clase tenga display: flex o grid */
+[hidden] {
+  display: none !important;
+}
+
+/* Aviso flotante (toast) al agregar al carrito */
+.toast {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  z-index: 100;
+  max-width: calc(100% - 2 * var(--space-md));
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: var(--color-crema);
+  background-color: var(--color-vino-profundo);
+  box-shadow: var(--shadow-flotante);
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition:
+    opacity var(--transition-rapida),
+    transform var(--transition-rapida);
+  pointer-events: none;
+}
+
+.toast-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

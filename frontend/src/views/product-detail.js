@@ -81,8 +81,10 @@ function mostrarProducto(producto) {
       return;
     }
 
-    addToCart(producto, unidades);
-    aviso.textContent = `✓ Agregaste ${unidades} × ${producto.name} al carrito.`;
+    const agregado = addToCart(producto, unidades);
+    aviso.textContent = agregado
+      ? `✓ Agregaste ${unidades} × ${producto.name} al carrito.`
+      : `Ya tenés en el carrito todo el stock disponible de ${producto.name}.`;
   });
 
   document.title = `${producto.name} — Cava & Tabla`;
